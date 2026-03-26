@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JUST — Movie Channel</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080a0f;
+    --surface: #0e1118;
+    --card: #131720;
+    --border: #1e2535;
+    --accent: #e8b84b;
+    --accent2: #c0392b;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --glow: rgba(232,184,75,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(to bottom, rgba(8,10,15,0.98), transparent);
+    backdrop-filter: blur(8px);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-shadow: 0 0 30px rgba(232,184,75,0.5);
+  }
+
+  .logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 1px;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  .search-bar {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 6px; padding: 0.4rem 0.8rem;
+  }
+
+  .search-bar input {
+    background: none; border: none; outline: none;
+    color: var(--text); font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; width: 180px;
+  }
+
+  .search-bar input::placeholder { color: var(--muted); }
+
+  /* HERO */
+  .hero {
+    height: 92vh; position: relative; overflow: hidden;
+    display: flex; align-items: flex-end;
+    padding: 0 2.5rem 5rem;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to right, rgba(8,10,15,0.97) 30%, rgba(8,10,15,0.3) 70%),
+      linear-gradient(to top, rgba(8,10,15,1) 0%, transparent 50%),
+      url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1600&q=80') center/cover;
+    animation: heroZoom 20s ease-in-out infinite alternate;
+  }
+
+  @keyframes heroZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+  }
+
+  .hero-content { position: relative; max-width: 600px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--accent2); color: #fff;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; padding: 0.3rem 0.8rem;
+    border-radius: 3px; margin-bottom: 1rem;
+  }
+
+  .hero-badge::before { content: '▶'; font-size: 0.6rem; }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 0.95; letter-spacing: 2px;
+    margin-bottom: 1.2rem;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.8);
+  }
+
+  .hero h1 em {
+    font-style: normal; color: var(--accent);
+    display: block;
+  }
+
+  .hero p {
+    font-size: 0.95rem; line-height: 1.7;
+    color: rgba(232,234,240,0.7); max-width: 440px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-meta {
+    display: flex; align-items: center; gap: 1.5rem;
+    margin-bottom: 2rem; font-size: 0.8rem; color: var(--muted);
+  }
+
+  .rating { color: var(--accent); font-weight: 700; font-size: 1rem; }
+
+  .hero-actions { display: flex; gap: 1rem; }
+
+  .btn-primary {
+    display: flex; align-items: center; gap: 0.6rem;
+    background: var(--accent); color: #0a0a0a;
+    border: none; padding: 0.85rem 2rem;
+    font-family: 'DM Sans', sans-serif; font-weight: 700;
+    font-size: 0.9rem; letter-spacing: 0.5px;
+    border-radius: 5px; cursor: pointer;
+    transition: all 0.2s; text-transform: uppercase;
+  }
+
+  .btn-primary:hover {
+    background: #f5c842;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(232,184,75,0.4);
+  }
+
+  .btn-secondary {
+    display: flex; align-items: center; gap: 0.6rem;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--text); padding: 0.85rem 2rem;
+    font-family: 'DM Sans', sans-serif; font-weight: 500;
+    font-size: 0.9rem; border-radius: 5px; cursor: pointer;
+    transition: all 0.2s; text-decoration: none;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+
+  .btn-secondary:hover { background: rgba(255,255,255,0.14); }
+
+  /* SECTIONS */
+  section { padding: 3rem 2.5rem; }
+
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; letter-spacing: 2px;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+
+  .section-title::before {
+    content: ''; display: block;
+    width: 4px; height: 1.6rem;
+    background: var(--accent); border-radius: 2px;
+  }
+
+  .see-all {
+    color: var(--accent); font-size: 0.8rem;
+    text-transform: uppercase; letter-spacing: 1px;
+    text-decoration: none; font-weight: 600;
+    transition: opacity 0.2s;
+  }
+
+  .see-all:hover { opacity: 0.7; }
+
+  /* CATEGORY PILLS */
+  .categories {
+    display: flex; gap: 0.6rem; flex-wrap: wrap;
+    margin-bottom: 2rem; padding: 0 2.5rem;
+  }
+
+  .pill {
+    padding: 0.4rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 50px; font-size: 0.8rem;
+    color: var(--muted); cursor: pointer;
+    transition: all 0.2s; background: var(--card);
+    font-weight: 500; letter-spacing: 0.3px;
+  }
+
+  .pill:hover, .pill.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(232,184,75,0.08);
+  }
+
+  /* MOVIE GRID */
+  .movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .movie-card {
+    border-radius: 8px; overflow: hidden;
+    background: var(--card);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer; position: relative;
+  }
+
+  .movie-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.7), 0 0 0 1px var(--border);
+  }
+
+  .movie-card:hover .overlay { opacity: 1; }
+  .movie-card:hover .card-play { transform: scale(1); opacity: 1; }
+
+  .poster {
+    width: 100%; aspect-ratio: 2/3;
+    object-fit: cover; display: block;
+    background: var(--border);
+  }
+
+  .poster-placeholder {
+    width: 100%; aspect-ratio: 2/3;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+
+  .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,10,15,0.95) 0%, rgba(8,10,15,0.3) 60%, transparent 100%);
+    opacity: 0; transition: opacity 0.25s;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+
+  .card-play {
+    width: 48px; height: 48px;
+    background: var(--accent); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; color: #000; margin-bottom: auto; margin-top: auto;
+    transform: scale(0.7); opacity: 0; transition: all 0.25s;
+  }
+
+  .card-info {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .card-title {
+    font-weight: 600; font-size: 0.85rem;
+    white-space: nowrap; overflow: hidden;
+    text-overflow: ellipsis; margin-bottom: 0.3rem;
+  }
+
+  .card-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.72rem; color: var(--muted);
+  }
+
+  .card-rating { color: var(--accent); font-weight: 700; }
+  .card-year { color: var(--muted); }
+
+  .badge-new {
+    position: absolute; top: 0.6rem; left: 0.6rem;
+    background: var(--accent2); color: #fff;
+    font-size: 0.62rem; font-weight: 800;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 0.2rem 0.5rem; border-radius: 3px;
+  }
+
+  /* FEATURED ROW */
+  .featured-row {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr;
+    gap: 1.2rem;
+  }
+
+  .featured-main {
+    border-radius: 10px; overflow: hidden;
+    position: relative; aspect-ratio: 16/10;
+    background: var(--card); cursor: pointer;
+  }
+
+  .featured-main img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.4s;
+  }
+
+  .featured-main:hover img { transform: scale(1.04); }
+
+  .featured-main .overlay { opacity: 1; }
+
+  .featured-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 1.5rem 1.5rem 1.2rem;
+  }
+
+  .featured-label h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; letter-spacing: 1.5px; margin-bottom: 0.3rem;
+  }
+
+  .featured-label p { font-size: 0.78rem; color: rgba(232,234,240,0.6); }
+
+  .featured-side { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .side-card {
+    border-radius: 8px; overflow: hidden;
+    position: relative; aspect-ratio: 16/9;
+    background: var(--card); cursor: pointer;
+    flex: 1;
+  }
+
+  .side-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.3s;
+  }
+
+  .side-card:hover img { transform: scale(1.05); }
+
+  .side-card .overlay { opacity: 1; }
+
+  .side-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 1rem;
+  }
+
+  .side-label h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem; letter-spacing: 1px;
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--accent); color: #0a0a0a;
+    padding: 0.5rem 0; overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 30s linear infinite;
+    font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(100vw); }
+    to { transform: translateX(-100%); }
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding: 3rem 2.5rem 2rem; margin-top: 2rem;
+  }
+
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 2rem;
+  }
+
+  .footer-brand .logo { font-size: 1.6rem; display: block; margin-bottom: 0.8rem; }
+
+  .footer-brand p {
+    font-size: 0.82rem; color: var(--muted);
+    line-height: 1.7; max-width: 260px;
+  }
+
+  .footer-col h5 {
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 1rem;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li {
+    font-size: 0.85rem; color: rgba(232,234,240,0.6);
+    margin-bottom: 0.5rem; cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul li:hover { color: var(--accent); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border); padding-top: 1.5rem;
+    display: flex; justify-content: space-between;
+    font-size: 0.78rem; color: var(--muted);
+  }
+
+  /* SCROLL ANIMATIONS */
+  .fade-in {
+    opacity: 0; transform: translateY(20px);
+    animation: fadeIn 0.5s forwards;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem; }
+    .nav-links { display: none; }
+    section { padding: 2rem 1rem; }
+    .categories { padding: 0 1rem; }
+    .featured-row { grid-template-columns: 1fr; }
+    .featured-side { flex-direction: row; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .hero { padding: 0 1.2rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" style="display:flex;align-items:center;gap:8px">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+      <rect width="32" height="32" rx="8" fill="#e8b84b"/>
+      <rect x="5" y="9" width="22" height="14" rx="2.5" fill="#0a0a0a"/>
+      <rect x="2" y="12" width="4" height="2.5" rx="1" fill="#e8b84b"/>
+      <rect x="2" y="17" width="4" height="2.5" rx="1" fill="#e8b84b"/>
+      <rect x="26" y="12" width="4" height="2.5" rx="1" fill="#e8b84b"/>
+      <rect x="26" y="17" width="4" height="2.5" rx="1" fill="#e8b84b"/>
+      <polygon points="12,11.5 12,20.5 21,16" fill="#e8b84b"/>
+    </svg>
+    JUST
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" class="active" style="color:var(--accent)">Home</a></li>
+    <li><a href="#">Movies</a></li>
+    <li><a href="#">Series</a></li>
+    <li><a href="#">Live TV</a></li>
+    <li><a href="#">My List</a></li>
+  </ul>
+  <div class="search-bar">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:var(--muted)">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    <input type="text" placeholder="ရှာဖွေရန်...">
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker" style="margin-top:0; position:fixed; top:64px; z-index:99">
+  <span class="ticker-inner">
+    🎬 နောက်ဆုံးရောက်ရှိ — Dune: Part Three &nbsp;|&nbsp; ⭐ Top Rated — Oppenheimer &nbsp;|&nbsp; 🔥 Trending — Mission Impossible 8 &nbsp;|&nbsp; 🆕 New Release — Gladiator II &nbsp;|&nbsp; 🎭 Coming Soon — Avatar 3 &nbsp;|&nbsp; 🏆 Award Winner — Poor Things &nbsp;&nbsp;&nbsp;&nbsp;
+  </span>
+</div>
+
+<!-- HERO -->
+<div class="hero" style="margin-top: 88px;">
+  <div class="hero-bg"></div>
+  <div class="hero-content fade-in">
+    <span class="hero-badge">Now Streaming</span>
+    <h1>DUNE<em>PART TWO</em></h1>
+    <div class="hero-meta">
+      <span class="rating">★ 8.6</span>
+      <span>2024</span>
+      <span>|</span>
+      <span>Sci-Fi · Adventure</span>
+      <span>|</span>
+      <span>2h 46m</span>
+    </div>
+    <p>Paul Atreides သည် Fremen တော်လှန်ရေးကို ဦးဆောင်ကာ Arrakis ဂြိုဟ်ကို လွတ်မြောက်ရေးအတွက် စစ်ပွဲဆင်နွှဲ၏...</p>
+    <div class="hero-actions">
+      <button class="btn-primary">▶ &nbsp;ကြည့်ရှုရန်</button>
+      <button class="btn-secondary">+ &nbsp;List ထဲထည့်</button>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="categories fade-in delay-1">
+  <span class="pill active" onclick="setActive(this)">အားလုံး</span>
+  <span class="pill" onclick="setActive(this)">Action</span>
+  <span class="pill" onclick="setActive(this)">Drama</span>
+  <span class="pill" onclick="setActive(this)">Comedy</span>
+  <span class="pill" onclick="setActive(this)">Thriller</span>
+  <span class="pill" onclick="setActive(this)">Horror</span>
+  <span class="pill" onclick="setActive(this)">Sci-Fi</span>
+  <span class="pill" onclick="setActive(this)">Romance</span>
+  <span class="pill" onclick="setActive(this)">Animation</span>
+  <span class="pill" onclick="setActive(this)">Documentary</span>
+</div>
+
+<!-- TRENDING -->
+<section>
+  <div class="section-header">
+    <div class="section-title">🔥 &nbsp;Trending Now</div>
+    <a href="#" class="see-all">အားလုံးကြည့်ရန် →</a>
+  </div>
+  <div class="movie-grid">
+
+    <div class="movie-card" onclick="alert('Dune: Part Two ကြည့်ရှုနေသည်...')">
+      <span class="badge-new">NEW</span>
+      <div class="poster-placeholder" style="background:linear-gradient(135deg,#1a2a4a,#0d1b2a)">🏜️</div>
+      <div class="overlay"><div class="card-play">▶</div></div>
+      <div class="card-info">
+        <div class="card-title">Dune: Part Two</div>
+        <div class="card-meta"><span class="card-year">2024</span><span class="card-rating">★ 8.6</span></div>
+      </div>
+    </div>
+
+    <div class="movie-card" onclick="alert('Oppenheimer ကြည့်ရှုနေသည်...')">
+      <div class="poster-placeholder" style="background:linear-gradient(135deg,#2a1a0a,#1a0f05)">💥</div>
+      <div class="overlay"><div class="card-play">▶</div></div>
+      <div class="card-info">
+        <div class="card-title">Oppenheimer</div>
+        <div class="card-meta"><span class="card-year">2023</span><span class="card-rating">★ 8.9</span></div>
+      </div>
+    </div>
+
+    <div class="movie-card" onclick="alert('Poor Things ကြည့်ရှုနေသည်...')">
+      <span class="badge-new">HOT</span>
+      <div class="poster-placeholder" style="background:linear-gradient(135deg,#1a0a2a,#0d0515)">🌹</div>
+      <div class="overlay"><div class="card-play">▶</div></div>
+      <div class="card-info">
+        <div class="card-title">Poor Things</div>
+        <div class="card-meta"><span class="card-year">2023</span><span class="card-rating">★ 7.9</span></div>
+      </div>
+    </div>
+
+    <div class="movie-card" onclick="alert('Gladiator II ကြည့်ရှုနေသည်...')">
+      <span class="badge-new">NEW</span>
+      <div class="poster-placeholder" style="background:linear-gradient(135deg,#2a1a0a,#1f1000)">⚔️</div>
+      <div class="overlay"><div class="card-play">▶</div></div>
+      <div class="card-info">
+        <div class="card-title">Gladiator II</div>
+        <div class="card-meta"><span class="card-year">2024</span><span class="card-rating">★ 7.4</span></div>
+      </div>
+    </div>
+
+    <div class="movie-card" onclick="alert('Furiosa ကြည့်ရှုနေသည်...')">
+      <div class="poster-placeholder" style="background:linear-gradient(135deg,#2a0a0a,#1a0505)">🔥</div>
+      <div class="overlay"><div class="card-play">▶</div></div>
+      <div class="card-info">
+        <div class="card-title">Furiosa</div>
+        <div class="card-meta"><span class="card-year">2024</span><span class="card-rating">★ 7.7</span></div>
+      </div>
+    </div>
+
+    <div class="movie-card" onclick="alert('Inside Out 2 ကြည့်ရှုနေသည်...')">
+      <div class="poster-placeholder" style="background:linear-gradient(135deg,#0a1a2a,#051020)">🎭</div>
+      <div class="overlay"><div class="card-play">▶</div></div>
+      <div class="card-info">
+        <div class="card-title">Inside Out 2</div>
+        <div class="card-meta"><span class="card-year">2024</span><span class="card-rating">★ 7.8</span></div>
+      </div>
+    </div>
+
+    <div class="movie-card" onclick="alert('Alien: Romulus ကြည့်ရှုနေသည်...')">
+      <span class="badge-new">HOT</span>
+      <div class="poster-placeholder" style="background:linear-gradient(135deg,#0a2a1a,#051a0d)">👾</div>
+      <div class="overlay"><div class="card-play">▶</div></div>
+      <div class="card-info">
+        <div class="card-title">Alien: Romulus</div>
+        <div class="card-meta"><span class="card-year">2024</span><span class="card-rating">★ 7.3</span></div>
+      </div>
+    </div>
+
+    <div class="movie-card" onclick="alert('Longlegs ကြည့်ရှုနေသည်...')">
+      <div class="poster-placeholder" style="background:linear-gradient(135deg,#1a1a2a,#0d0d1a)">🔪</div>
+      <div class="overlay"><div class="card-play">▶</div></div>
+      <div class="card-info">
+        <div class="card-title">Longlegs</div>
+        <div class="card-meta"><span class="card-year">2024</span><span class="card-rating">★ 6.0</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDITOR'S PICKS -->
+<section>
+  <div class="section-header">
+    <div class="section-title">🎖️ &nbsp;Editor's Picks</div>
+    <a href="#" class="see-all">အားလုံးကြည့်ရန် →</a>
+  </div>
+  <div class="featured-row">
+    <div class="featured-main">
+      <div style="width:100%;height:100%;background:linear-gradient(135deg,#0d1b3e,#1a0d2e,#2d0b0b);display:flex;align-items:center;justify-content:center;font-size:6rem;">🚀</div>
+      <div class="overlay"></div>
+      <div class="featured-label">
+        <div style="color:var(--accent);font-size:0.7rem;letter-spacing:2px;font-weight:700;text-transform:uppercase;margin-bottom:0.3rem">★ 9.0 · Sci-Fi</div>
+        <h3>Interstellar</h3>
+        <p>Christopher Nolan ၏ ကြောင်းကျိုးဆင်ခြင်ဖွယ် Sci-Fi မာစတာပီးစ်</p>
+      </div>
+    </div>
+    <div class="featured-side">
+      <div class="side-card">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a2a0d,#0d1a0a);display:flex;align-items:center;justify-content:center;font-size:3.5rem;">🌿</div>
+        <div class="overlay"></div>
+        <div class="side-label">
+          <div style="color:var(--accent);font-size:0.65rem;letter-spacing:1.5px;font-weight:700;text-transform:uppercase;margin-bottom:0.2rem">★ 8.8 · Drama</div>
+          <h4>The Green Mile</h4>
+        </div>
+      </div>
+      <div class="side-card">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#2a1a0d,#1a0d05);display:flex;align-items:center;justify-content:center;font-size:3.5rem;">🤠</div>
+        <div class="overlay"></div>
+        <div class="side-label">
+          <div style="color:var(--accent);font-size:0.65rem;letter-spacing:1.5px;font-weight:700;text-transform:uppercase;margin-bottom:0.2rem">★ 8.5 · Western</div>
+          <h4>No Country for Old Men</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOP RATED -->
+<section>
+  <div class="section-header">
+    <div class="section-title">⭐ &nbsp;Top Rated</div>
+    <a href="#" class="see-all">အားလုံးကြည့်ရန် →</a>
+  </div>
+  <div class="movie-grid">
+
+    <div class="movie-card">
+      <div class="poster-placeholder" style="background:linear-gradient(135deg,#0d1a2a,#061015)">🦇</div>
+      <div class="overlay"><div class="card-play">▶</div></div>
+      <div class="card-info">
+        <div class="card-title">The Dark Knight</div>
+        <div class="card-meta"><span class="card-year">2008</span><span class="card-rating">★ 9.0</span></div>
+      </div>
+    </div>
+
+    <div class="movie-card">
+      <div class="poster-placeholder" style="background:linear-gradient(135deg,#1a0d0d,#110808)">🎩</div>
+      <div class="overlay"><div class="card-play">▶</div></div>
+      <div class="card-info">
+        <div class="card-title">The Godfather</div>
+        <div class="card-meta"><span class="card-year">1972</span><span class="card-rating">★ 9.2</span></div>
+      </div>
+    </div>
+
+    <div class="movie-card">
+      <div class="poster-placeholder" style="background:linear-gradient(135deg,#0d1a0d,#081108)">🌲</div>
+      <div class="overlay"><div class="card-play">▶</div></div>
+      <div class="card-info">
+        <div class="card-title">The Shawshank Redemption</div>
+        <div class="card-meta"><span class="card-year">1994</span><span class="card-rating">★ 9.3</span></div>
+      </div>
+    </div>
+
+    <div class="movie-card">
+      <div class="poster-placeholder" style="background:linear-gradient(135deg,#1a1a0d,#111108)">💊</div>
+      <div class="overlay"><div class="card-play">▶</div></div>
+      <div class="card-info">
+        <div class="card-title">The Matrix</div>
+        <div class="card-meta"><span class="card-year">1999</span><span class="card-rating">★ 8.7</span></div>
+      </div>
+    </div>
+
+    <div class="movie-card">
+      <div class="poster-placeholder" style="background:linear-gradient(135deg,#2a0d1a,#1a0811)">🌀</div>
+      <div class="overlay"><div class="card-play">▶</div></div>
+      <div class="card-info">
+        <div class="card-title">Inception</div>
+        <div class="card-meta"><span class="card-year">2010</span><span class="card-rating">★ 8.8</span></div>
+      </div>
+    </div>
+
+    <div class="movie-card">
+      <div class="poster-placeholder" style="background:linear-gradient(135deg,#0d1a1a,#081111)">🧟</div>
+      <div class="overlay"><div class="card-play">▶</div></div>
+      <div class="card-info">
+        <div class="card-title">Parasite</div>
+        <div class="card-meta"><span class="card-year">2019</span><span class="card-rating">★ 8.6</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo" style="display:flex;align-items:center;gap:8px">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="#e8b84b"/>
+          <rect x="5" y="9" width="22" height="14" rx="2.5" fill="#0a0a0a"/>
+          <rect x="2" y="12" width="4" height="2.5" rx="1" fill="#e8b84b"/>
+          <rect x="2" y="17" width="4" height="2.5" rx="1" fill="#e8b84b"/>
+          <rect x="26" y="12" width="4" height="2.5" rx="1" fill="#e8b84b"/>
+          <rect x="26" y="17" width="4" height="2.5" rx="1" fill="#e8b84b"/>
+          <polygon points="12,11.5 12,20.5 21,16" fill="#e8b84b"/>
+        </svg>
+        JUST
+      </span>
+      <p>မြန်မာ့ အကောင်းဆုံး Movie Streaming Platform — HD အရည်အသွေးဖြင့် ကြည့်ရှုနိုင်သည်။</p>
+    </div>
+    <div class="footer-col">
+      <h5>Navigate</h5>
+      <ul>
+        <li>Movies</li>
+        <li>TV Series</li>
+        <li>Live TV</li>
+        <li>New Releases</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Genres</h5>
+      <ul>
+        <li>Action</li>
+        <li>Drama</li>
+        <li>Comedy</li>
+        <li>Horror</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <ul>
+        <li>Help Center</li>
+        <li>Contact Us</li>
+        <li>Privacy Policy</li>
+        <li>Terms of Use</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 JUST. All rights reserved.</span>
+    <span>Made with ❤️ for Myanmar Cinema Lovers</span>
+  </div>
+</footer>
+
+<script>
+  function setActive(el) {
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section').forEach(s => {
+    s.style.opacity = '0';
+    s.style.transform = 'translateY(30px)';
+    s.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(s);
+  });
+</script>
+</body>
+</html>
